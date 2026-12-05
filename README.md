@@ -53,13 +53,6 @@ ML / reinforcement learning. It hosts two things:
   Where the merge target is not public, the snapshot is the citable copy and this is stated in the table.
 - Research prototypes are labelled as such. No repository here claims results that were not measured.
 
-## Local preview
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000/
-```
-
 ## Deployment
 
 Static files only — no build step. GitHub Pages serves this repository from `main` / root:
