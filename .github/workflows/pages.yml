@@ -23,16 +23,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Fails until Pages is enabled once in Settings -> Pages.
       - name: Configure Pages
+        id: configure
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        continue-on-error: true
+
+      - name: Report missing enablement
+        if: steps.configure.outcome != 'success'
+        run: |
+          echo "::notice title=Pages not enabled::Enable Pages once: Settings -> Pages -> Source: GitHub Actions."
 
       - name: Upload artifact
+        if: steps.configure.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
       - name: Deploy
         id: deployment
+        if: steps.configure.outcome == 'success'
         uses: actions/deploy-pages@v4
