@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b1420" />
+  <meta name="description" content="Python ML, Reinforcement Learning and Robotics Learning engineering portfolio. Reproducible experiments, simulation, model training and evaluation." />
+  <meta property="og:title" content="Xinyu Zeng — ML & Robotics Learning Engineer" />
+  <meta property="og:description" content="Python · PyTorch · Reinforcement Learning · Simulation · Reproducible Research" />
+  <meta property="og:type" content="website" />
+  <title>Xinyu Zeng — ML & Robotics Learning Engineer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #0b1420;
+      --bg-soft: #101d2b;
+      --panel: rgba(18, 33, 48, .82);
+      --panel-strong: #132438;
+      --text: #edf4f6;
+      --muted: #9eb1bc;
+      --line: rgba(190, 214, 221, .15);
+      --accent: #70e0cf;
+      --accent-2: #9eb9ff;
+      --warm: #f1c98e;
+      --good: #9cddb5;
+      --shadow: 0 24px 70px rgba(0,0,0,.25);
+      --radius: 22px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 12% 2%, rgba(60, 145, 155, .18), transparent 32rem),
+        radial-gradient(ellipse at 90% 20%, rgba(91, 116, 194, .15), transparent 34rem),
+        var(--bg);
+      font: 15px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: .005em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(11,20,32,.78); border-bottom: 1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:72px; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:.02em; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; color:#07171b; background:linear-gradient(135deg,var(--accent),#a7d9fa); font-size:15px; font-weight:900; }
+    .nav-links { display:flex; align-items:center; gap:25px; color:var(--muted); font-size:13px; }
+    .nav-links a:hover { color:var(--text); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .lang-btn, .menu-btn { border:1px solid var(--line); border-radius:999px; padding:8px 13px; background:rgba(255,255,255,.035); color:var(--text); cursor:pointer; }
+    .menu-btn { display:none; }
+    .hero { padding:92px 0 76px; position:relative; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:62px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:.15em; font-weight:800; }
+    .pulse { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px rgba(112,224,207,.12); }
+    h1 { margin:20px 0 17px; font-size:clamp(42px,6vw,69px); line-height:1.05; letter-spacing:-.055em; max-width:760px; }
+    .gradient-text { background:linear-gradient(95deg,#eaf5f5 5%,#8fe4d4 56%,#9eb9ff 100%); color:transparent; background-clip:text; -webkit-background-clip:text; }
+    .hero-lead { max-width:660px; color:#bbcad1; font-size:17px; line-height:1.85; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 17px; border-radius:999px; font-size:13px; font-weight:750; transition:.2s ease; border:1px solid transparent; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#082025; box-shadow:0 9px 32px rgba(112,224,207,.15); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 13px 34px rgba(112,224,207,.24); }
+    .btn-secondary { border-color:var(--line); color:var(--text); background:rgba(255,255,255,.035); }
+    .btn-secondary:hover { background:rgba(255,255,255,.08); }
+    .hero-note { margin-top:19px; color:#8299a5; font-size:12px; }
+    .terminal { border:1px solid rgba(160,202,208,.2); border-radius:24px; background:linear-gradient(155deg,rgba(23,44,60,.9),rgba(11,24,36,.94)); box-shadow:var(--shadow); overflow:hidden; transform:rotate(1.1deg); }
+    .terminal-head { padding:15px 18px; display:flex; align-items:center; gap:7px; border-bottom:1px solid var(--line); color:#91a7b2; font:11px ui-monospace,monospace; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#67808c; }
+    .terminal-body { padding:25px 25px 27px; font:12px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace; color:#bdd0d6; }
+    .code-line { display:block; white-space:pre-wrap; }
+    .code-comment { color:#718d97; }
+    .code-key { color:var(--accent); }
+    .code-string { color:var(--warm); }
+    .code-blue { color:var(--accent-2); }
+    .terminal-foot { display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--line); padding:13px 20px; color:#829aa5; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+    .signal-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:45px; }
+    .signal { border-top:1px solid var(--line); padding:14px 0 0; }
+    .signal strong { display:block; font-size:14px; letter-spacing:.01em; }
+    .signal span { color:var(--muted); font-size:11px; }
+    section { padding:78px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:29px; }
+    .kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:800; }
+    h2 { margin:9px 0 0; font-size:clamp(27px,4vw,39px); line-height:1.16; letter-spacing:-.035em; }
+    .section-desc { max-width:500px; color:var(--muted); font-size:13px; }
+    .cap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .card { background:linear-gradient(150deg,rgba(20,39,56,.86),rgba(14,27,41,.9)); border:1px solid var(--line); border-radius:var(--radius); padding:23px; box-shadow:0 12px 34px rgba(0,0,0,.08); }
+    .card-icon { display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(112,224,207,.23); border-radius:13px; color:var(--accent); background:rgba(112,224,207,.07); margin-bottom:17px; }
+    .card h3 { margin:0 0 8px; font-size:17px; }
+    .card p { margin:0; color:var(--muted); font-size:12px; line-height:1.8; }
+    .tag-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:17px; }
+    .tag { display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; padding:5px 9px; color:#b7c8cf; font-size:10px; background:rgba(255,255,255,.025); }
+    .projects { background:linear-gradient(180deg,rgba(255,255,255,.018),transparent); border-top:1px solid rgba(255,255,255,.035); border-bottom:1px solid rgba(255,255,255,.035); }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:15px; }
+    .project-card { padding:0; overflow:hidden; display:flex; flex-direction:column; min-height:100%; }
+    .project-top { padding:23px 23px 17px; background:linear-gradient(120deg,rgba(112,224,207,.075),rgba(158,185,255,.05)); border-bottom:1px solid var(--line); }
+    .project-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:15px; }
+    .project-id { color:#79949f; font:11px ui-monospace,monospace; letter-spacing:.12em; }
+    .status { border:1px solid rgba(156,221,181,.24); color:var(--good); background:rgba(156,221,181,.07); border-radius:999px; padding:4px 9px; font-size:10px; white-space:nowrap; }
+    .status.archive { color:var(--warm); border-color:rgba(241,201,142,.25); background:rgba(241,201,142,.07); }
+    .status.planned { color:var(--accent-2); border-color:rgba(158,185,255,.25); background:rgba(158,185,255,.07); }
+    .project-card h3 { margin:0; font-size:19px; letter-spacing:-.02em; }
+    .project-sub { color:var(--muted); margin-top:5px; font-size:11px; }
+    .project-content { padding:20px 23px 23px; display:flex; flex-direction:column; flex:1; }
+    .project-content p { margin:0; color:#b4c5cc; font-size:12px; line-height:1.85; }
+    .project-bullets { display:grid; gap:7px; margin:16px 0 20px; padding:0; list-style:none; color:var(--muted); font-size:11px; }
+    .project-bullets li::before { content:'↳'; color:var(--accent); margin-right:9px; }
+    .project-actions { display:flex; gap:15px; flex-wrap:wrap; margin-top:auto; padding-top:12px; }
+    .text-link { color:var(--accent); font-size:11px; font-weight:750; }
+    .text-link:hover { color:#c3fff2; }
+    .roadmap { margin-top:17px; border:1px dashed rgba(158,185,255,.3); background:rgba(158,185,255,.035); border-radius:18px; padding:17px 20px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .roadmap strong { font-size:13px; }
+    .roadmap p { margin:4px 0 0; font-size:11px; color:var(--muted); }
+    .roadmap .status { flex:none; }
+    .delivery-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:34px; align-items:start; }
+    .delivery-copy p { color:var(--muted); font-size:13px; line-height:1.9; }
+    .deliverables { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .deliverable { border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); padding:17px; }
+    .deliverable b { display:block; font-size:12px; margin-bottom:5px; }
+    .deliverable span { color:var(--muted); font-size:10px; line-height:1.7; }
+    .workflow { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; counter-reset:step; }
+    .step { position:relative; border-top:1px solid rgba(112,224,207,.5); padding:18px 12px 0 0; counter-increment:step; }
+    .step::before { content:'0' counter(step); display:block; color:var(--accent); font:12px ui-monospace,monospace; margin-bottom:13px; }
+    .step h3 { margin:0 0 7px; font-size:13px; }
+    .step p { margin:0; color:var(--muted); font-size:11px; line-height:1.8; }
+    .about-panel { display:grid; grid-template-columns:1fr 1fr; gap:32px; padding:31px; background:linear-gradient(120deg,rgba(112,224,207,.07),rgba(158,185,255,.06)); border:1px solid var(--line); border-radius:26px; }
+    .about-panel p { margin:0; color:#bdcbd1; font-size:13px; line-height:1.9; }
+    .about-side { border-left:1px solid var(--line); padding-left:30px; display:grid; align-content:center; gap:12px; }
+    .about-item { display:flex; justify-content:space-between; gap:18px; font-size:11px; }
+    .about-item span { color:var(--muted); }
+    .contact { padding-top:30px; }
+    .contact-panel { display:flex; justify-content:space-between; align-items:center; gap:25px; padding:36px; border-radius:26px; background:linear-gradient(105deg,#183b42,#1b304a); border:1px solid rgba(112,224,207,.22); }
+    .contact-panel h2 { font-size:clamp(25px,4vw,37px); }
+    .contact-panel p { margin:9px 0 0; color:#b9cdd0; font-size:12px; }
+    footer { padding:25px 0 36px; color:#718995; font-size:10px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:15px; border-top:1px solid var(--line); padding-top:20px; }
+    .footer-links { display:flex; gap:16px; }
+    .footer-links a:hover { color:var(--text); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns:1fr; gap:38px; }
+      .terminal { max-width:620px; transform:none; }
+      .cap-grid { grid-template-columns:repeat(2,1fr); }
+      .delivery-grid { grid-template-columns:1fr; }
+      .about-panel { grid-template-columns:1fr; }
+      .about-side { border-left:0; border-top:1px solid var(--line); padding:20px 0 0; }
+    }
+    @media (max-width: 640px) {
+      .container { width:min(var(--max),calc(100% - 30px)); }
+      .nav { min-height:62px; }
+      .menu-btn { display:inline-flex; }
+      .nav-links { display:none; position:absolute; top:62px; left:0; right:0; padding:17px 22px 21px; background:#0d1a28; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:14px; }
+      .nav-links.open { display:flex; }
+      .hero { padding:66px 0 50px; }
+      h1 { font-size:43px; }
+      .hero-lead { font-size:14px; }
+      .signal-row { grid-template-columns:repeat(2,1fr); gap:17px; margin-top:35px; }
+      section { padding:57px 0; }
+      .section-head { display:block; }
+      .section-desc { margin-top:13px; }
+      .cap-grid, .project-grid { grid-template-columns:1fr; }
+      .roadmap { align-items:flex-start; flex-direction:column; }
+      .deliverables { grid-template-columns:1fr 1fr; }
+      .workflow { grid-template-columns:repeat(2,1fr); row-gap:22px; }
+      .contact-panel { align-items:flex-start; flex-direction:column; padding:27px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Home"><span class="brand-mark">XZ</span><span>XINYU ZENG</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#capabilities" data-i18n="nav_cap">能力</a>
+        <a href="#projects" data-i18n="nav_projects">项目</a>
+        <a href="#delivery" data-i18n="nav_delivery">交付方式</a>
+        <a href="#about" data-i18n="nav_about">简介</a>
+        <a href="#contact" data-i18n="nav_contact">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">REMOTE · PART-TIME · PROJECT-BASED</span></div>
+            <h1><span data-i18n="hero_line1">把研究想法</span><br/><span class="gradient-text" data-i18n="hero_line2">做成可复现的实验。</span></h1>
+            <p class="hero-lead" data-i18n="hero_lead">专注 Python、PyTorch、深度学习与强化学习实验工程。围绕算法实现、仿真环境、模型训练和量化评估，交付可运行的代码、清晰的实验报告与可复现结果。</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#projects"><span data-i18n="cta_projects">查看技术项目</span> <span aria-hidden="true">↘</span></a>
+              <a class="btn btn-secondary" href="https://github.com/zxinyu-robot" target="_blank" rel="noopener"><span data-i18n="cta_github">GitHub 主页</span> ↗</a>
+            </div>
+            <p class="hero-note" data-i18n="hero_note">合作形式：远程兼职、短期合同、研究代码实现与项目制交付。</p>
+          </div>
+          <div class="terminal" aria-label="Technical profile preview">
+            <div class="terminal-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">profile.yaml</span></div>
+            <div class="terminal-body">
+              <span class="code-line code-comment"># engineering focus</span>
+              <span class="code-line"><span class="code-key">role</span>: <span class="code-string">"ML & Robotics Learning Engineer"</span></span>
+              <span class="code-line"><span class="code-key">stack</span>:</span>
+              <span class="code-line">  - <span class="code-blue">Python</span> / PyTorch</span>
+              <span class="code-line">  - Deep Learning / Model Training</span>
+              <span class="code-line">  - RL / Imitation Learning</span>
+              <span class="code-line">  - Gymnasium / MuJoCo</span>
+              <span class="code-line">  - Experiment Design / Evaluation</span>
+              <span class="code-line" style="margin-top:13px"><span class="code-key">deliverables</span>:</span>
+              <span class="code-line">  - source_code</span>
+              <span class="code-line">  - experiment_report</span>
+              <span class="code-line">  - reproducible_results</span>
+              <span class="code-line" style="margin-top:13px"><span class="code-key">principle</span>: <span class="code-string">"measure, reproduce, explain"</span></span>
+            </div>
+            <div class="terminal-foot"><span>Python · Research · Engineering</span><span>01 / 04</span></div>
+          </div>
+        </div>
+        <div class="signal-row">
+          <div class="signal"><strong>Python / PyTorch</strong><span data-i18n="signal1">模型实现与训练</span></div>
+          <div class="signal"><strong>RL / IL</strong><span data-i18n="signal2">策略学习与评估</span></div>
+          <div class="signal"><strong>Simulation</strong><span data-i18n="signal3">仿真与实验环境</span></div>
+          <div class="signal"><strong>Reproducibility</strong><span data-i18n="signal4">代码、配置与结果复现</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker" data-i18n="cap_kicker">CAPABILITIES</div><h2 data-i18n="cap_title">围绕可交付的算法工程能力</h2></div>
+          <p class="section-desc" data-i18n="cap_desc">服务范围聚焦纯软件与仿真实验，不包含机器人硬件联调、驱动开发或现场部署。</p>
+        </div>
+        <div class="cap-grid">
+          <article class="card">
+            <div class="card-icon">⌘</div><h3 data-i18n="cap1_title">Python & Deep Learning</h3>
+            <p data-i18n="cap1_desc">数据处理、PyTorch 模型实现、训练调优、迁移学习、模型评估与实验可视化。</p>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CNN / Transformer</span><span class="tag">Fine-tuning</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">↗</div><h3 data-i18n="cap2_title">Reinforcement Learning</h3>
+            <p data-i18n="cap2_desc">强化学习基线、环境接口、奖励设计、策略训练、多随机种子评测与消融实验。</p>
+            <div class="tag-list"><span class="tag">PPO</span><span class="tag">SAC</span><span class="tag">Gymnasium</span><span class="tag">Benchmark</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">◎</div><h3 data-i18n="cap3_title">Robotics Learning</h3>
+            <p data-i18n="cap3_desc">模仿学习、仿真策略、Teacher–Student、策略蒸馏及机器人学习研究原型。</p>
+            <div class="tag-list"><span class="tag">BC / DAgger</span><span class="tag">MuJoCo</span><span class="tag">Policy Learning</span><span class="tag">Sim2Sim</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker" data-i18n="projects_kicker">SELECTED WORK</div><h2 data-i18n="projects_title">项目与研究原型</h2></div>
+          <p class="section-desc" data-i18n="projects_desc">优先展示能够检查代码结构、运行入口和实验边界的项目。当前结果与计划中的工作会明确区分。</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project-card">
+            <div class="project-top"><div class="project-meta"><span class="project-id">01 / IMITATION LEARNING</span><span class="status archive" data-i18n="status_archive">归档快照</span></div><h3>Interactive Navigation Learning</h3><div class="project-sub">Python · PyTorch · GRU · BC · DAgger</div></div>
+            <div class="project-content"><p data-i18n="p1_desc">可中断交互式导航学习原型：以教师示范进行行为克隆，再通过策略访问状态上的教师标注开展 DAgger 风格数据聚合。</p><ul class="project-bullets"><li data-i18n="p1_b1">训练与评测分离，评测阶段不调用规划器</li><li data-i18n="p1_b2">覆盖纠正响应、成功率、SPL 与碰撞指标</li><li data-i18n="p1_b3">明确区分策略输出、教师动作与执行动作是下一步完善项</li></ul><div class="project-actions"><a class="text-link" href="https://github.com/zxinyu-robot/interactive-nav-learning" target="_blank" rel="noopener" data-i18n="repo_link">查看仓库 ↗</a></div></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-top"><div class="project-meta"><span class="project-id">02 / SIMULATION LEARNING</span><span class="status" data-i18n="status_active">公开原型</span></div><h3>CleanRobot Sim2Real Skill</h3><div class="project-sub">Python · MuJoCo · MLP · Action Shield</div></div>
+            <div class="project-content"><p data-i18n="p2_desc">面向拾放与表面清洁任务的 simulation-first 学习与评测原型，研究在名义轨迹上叠加有界残差策略的方式。</p><ul class="project-bullets"><li data-i18n="p2_b1">PickPlace / Wipe 仿真任务与脚本专家基线</li><li data-i18n="p2_b2">ActionShield 与策略输出解耦，记录安全干预</li><li data-i18n="p2_b3">包含监督式残差 MLP；不宣称已完成真实 Sim2Real</li></ul><div class="project-actions"><a class="text-link" href="https://github.com/zxinyu-robot/CleanRobot-Sim2Real-skill" target="_blank" rel="noopener" data-i18n="repo_link">查看仓库 ↗</a></div></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-top"><div class="project-meta"><span class="project-id">03 / TEACHER–STUDENT</span><span class="status archive" data-i18n="status_archive">归档快照</span></div><h3>Terrain-Carry-RL</h3><div class="project-sub">PyTorch · Policy Distillation · Domain Randomization</div></div>
+            <div class="project-content"><p data-i18n="p3_desc">四足移动与机械臂协同搬运的 whole-body 学习基础设施，提供模型迁移、Teacher–Student 蒸馏和扰动建模组件。</p><ul class="project-bullets"><li data-i18n="p3_b1">19 维动作接口与特权教师 / 部署学生结构</li><li data-i18n="p3_b2">包含噪声、延迟、执行器滞后等仿真准备模块</li><li data-i18n="p3_b3">尚未接入 Isaac Lab 训练；没有已验证策略成绩</li></ul><div class="project-actions"><a class="text-link" href="https://github.com/zxinyu-robot/terrain-carry-rl" target="_blank" rel="noopener" data-i18n="repo_link">查看归档仓库 ↗</a></div></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-top"><div class="project-meta"><span class="project-id">04 / DEEP LEARNING</span><span class="status planned" data-i18n="status_planned">规划中</span></div><h3>PyTorch Vision Benchmark</h3><div class="project-sub">PyTorch · U-Net · Transfer Learning · Segmentation</div></div>
+            <div class="project-content"><p data-i18n="p4_desc">计划建立通用深度学习交付案例，以 Oxford-IIIT Pet 分割任务演示数据处理、模型训练、迁移学习和独立评测。</p><ul class="project-bullets"><li data-i18n="p4_b1">U-Net 与预训练 Encoder 对照</li><li data-i18n="p4_b2">mIoU、Dice、分类别 IoU 与可视化</li><li data-i18n="p4_b3">计划中，尚无已完成的实验结果</li></ul><div class="project-actions"><a class="text-link" href="https://github.com/zxinyu-robot/portfolio" target="_blank" rel="noopener" data-i18n="github_profile">项目索引 ↗</a></div></div>
+          </article>
+        </div>
+        <div class="roadmap"><div><strong data-i18n="roadmap_title">下一阶段研究</strong><p data-i18n="roadmap_desc">真实 PPO / SAC Benchmark、多随机种子统计、Model-Based RL + MPC。完成后再发布训练曲线与定量结果。</p></div><span class="status planned" data-i18n="status_planned">规划中</span></div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-i18n="delivery_kicker">DELIVERY MODEL</div><h2 data-i18n="delivery_title">每个项目都以可验收结果交付</h2></div></div>
+        <div class="delivery-grid">
+          <div class="delivery-copy"><p data-i18n="delivery_copy">不只交付一份能运行的 Notebook。项目会尽量整理为可安装、可配置、可重复运行的代码工程，并明确实验条件、评测指标和已知限制。具体交付范围以项目需求和双方确认的验收标准为准。</p><div class="tag-list"><span class="tag">Remote</span><span class="tag">Part-time</span><span class="tag">Contract</span><span class="tag">Project-based</span></div></div>
+          <div class="deliverables">
+            <div class="deliverable"><b>01 · Source Code</b><span data-i18n="d1">模块化 Python 源码、测试、命令行运行入口</span></div>
+            <div class="deliverable"><b>02 · Configuration</b><span data-i18n="d2">环境依赖、数据版本、超参数和随机种子</span></div>
+            <div class="deliverable"><b>03 · Results</b><span data-i18n="d3">CSV / JSON 指标、训练曲线、失败案例与可视化</span></div>
+            <div class="deliverable"><b>04 · Report</b><span data-i18n="d4">问题定义、方法、实验设置、结果和局限性</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-i18n="workflow_kicker">WORKFLOW</div><h2 data-i18n="workflow_title">从问题到可复现交付</h2></div></div>
+        <div class="workflow">
+          <div class="step"><h3 data-i18n="w1_title">需求拆解</h3><p data-i18n="w1_desc">明确输入、输出、数据、约束、基线与验收指标。</p></div>
+          <div class="step"><h3 data-i18n="w2_title">实现与验证</h3><p data-i18n="w2_desc">先完成最小可运行链路，再实现算法和自动化测试。</p></div>
+          <div class="step"><h3 data-i18n="w3_title">实验与分析</h3><p data-i18n="w3_desc">固定配置开展对照实验，记录失败案例与统计波动。</p></div>
+          <div class="step"><h3 data-i18n="w4_title">交付与复现</h3><p data-i18n="w4_desc">提交代码、配置、报告和复现命令，说明局限与后续工作。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker" data-i18n="about_kicker">ABOUT</div><h2 data-i18n="about_title">研究问题，也重视工程证据</h2></div></div>
+        <div class="about-panel">
+          <p data-i18n="about_text">我有机器人自主导航与系统工程背景，近阶段将研究重心扩展到 Python 深度学习、强化学习与机器人学习。相比只展示模型 Demo，我更关注实验是否有明确基线、数据划分是否合理、指标是否可解释，以及代码能否在另一套环境中复现。当前合作重点是纯软件算法、仿真和研究代码，不承接需要真机硬件联调的工作。</p>
+          <div class="about-side">
+            <div class="about-item"><b data-i18n="about_focus">研究重点</b><span>ML · RL · Robotics Learning</span></div>
+            <div class="about-item"><b data-i18n="about_stack">主要工具</b><span>Python · PyTorch · MuJoCo</span></div>
+            <div class="about-item"><b data-i18n="about_mode">合作方式</b><span data-i18n="about_mode_v">远程 · 兼职 · 项目制</span></div>
+            <div class="about-item"><b data-i18n="about_language">语言</b><span data-i18n="about_language_v">中文 / English</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div><div class="kicker" data-i18n="contact_kicker">LET'S COLLABORATE</div><h2 data-i18n="contact_title">有明确的算法或实验任务？</h2><p data-i18n="contact_desc">欢迎通过 GitHub 联系，附上需求背景、数据或环境说明，以及预期交付结果。</p></div>
+          <a class="btn btn-primary" href="https://github.com/zxinyu-robot" target="_blank" rel="noopener"><span data-i18n="contact_btn">通过 GitHub 联系</span> ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Xinyu Zeng · ML & Robotics Learning</span><div class="footer-links"><a href="https://github.com/zxinyu-robot" target="_blank" rel="noopener">GitHub</a><a href="#home" data-i18n="back_top">返回顶部 ↑</a></div></div></footer>
+
+  <script>
+    const translations = {
+      zh: {
+        nav_cap:'能力',nav_projects:'项目',nav_delivery:'交付方式',nav_about:'简介',nav_contact:'联系',
+        eyebrow:'REMOTE · PART-TIME · PROJECT-BASED',hero_line1:'把研究想法',hero_line2:'做成可复现的实验。',
+        hero_lead:'专注 Python、PyTorch、深度学习与强化学习实验工程。围绕算法实现、仿真环境、模型训练和量化评估，交付可运行的代码、清晰的实验报告与可复现结果。',
+        cta_projects:'查看技术项目',cta_github:'GitHub 主页',hero_note:'合作形式：远程兼职、短期合同、研究代码实现与项目制交付。',
+        signal1:'模型实现与训练',signal2:'策略学习与评估',signal3:'仿真与实验环境',signal4:'代码、配置与结果复现',
+        cap_kicker:'CAPABILITIES',cap_title:'围绕可交付的算法工程能力',cap_desc:'服务范围聚焦纯软件与仿真实验，不包含机器人硬件联调、驱动开发或现场部署。',
+        cap1_title:'Python & Deep Learning',cap1_desc:'数据处理、PyTorch 模型实现、训练调优、迁移学习、模型评估与实验可视化。',
+        cap2_title:'Reinforcement Learning',cap2_desc:'强化学习基线、环境接口、奖励设计、策略训练、多随机种子评测与消融实验。',
+        cap3_title:'Robotics Learning',cap3_desc:'模仿学习、仿真策略、Teacher–Student、策略蒸馏及机器人学习研究原型。',
+        projects_kicker:'SELECTED WORK',projects_title:'项目与研究原型',projects_desc:'优先展示能够检查代码结构、运行入口和实验边界的项目。当前结果与计划中的工作会明确区分。',
+        status_archive:'归档快照',status_active:'公开原型',status_planned:'规划中',repo_link:'查看仓库 ↗',github_profile:'项目索引 ↗',
+        p1_desc:'可中断交互式导航学习原型：以教师示范进行行为克隆，再通过策略访问状态上的教师标注开展 DAgger 风格数据聚合。',
+        p1_b1:'训练与评测分离，评测阶段不调用规划器',p1_b2:'覆盖纠正响应、成功率、SPL 与碰撞指标',p1_b3:'明确区分策略输出、教师动作与执行动作是下一步完善项',
+        p2_desc:'面向拾放与表面清洁任务的 simulation-first 学习与评测原型，研究在名义轨迹上叠加有界残差策略的方式。',
+        p2_b1:'PickPlace / Wipe 仿真任务与脚本专家基线',p2_b2:'ActionShield 与策略输出解耦，记录安全干预',p2_b3:'包含监督式残差 MLP；不宣称已完成真实 Sim2Real',
+        p3_desc:'四足移动与机械臂协同搬运的 whole-body 学习基础设施，提供模型迁移、Teacher–Student 蒸馏和扰动建模组件。',
+        p3_b1:'19 维动作接口与特权教师 / 部署学生结构',p3_b2:'包含噪声、延迟、执行器滞后等仿真准备模块',p3_b3:'尚未接入 Isaac Lab 训练；没有已验证策略成绩',
+        p4_desc:'计划建立通用深度学习交付案例，以 Oxford-IIIT Pet 分割任务演示数据处理、模型训练、迁移学习和独立评测。',
+        p4_b1:'U-Net 与预训练 Encoder 对照',p4_b2:'mIoU、Dice、分类别 IoU 与可视化',p4_b3:'计划中，尚无已完成的实验结果',
+        roadmap_title:'下一阶段研究',roadmap_desc:'真实 PPO / SAC Benchmark、多随机种子统计、Model-Based RL + MPC。完成后再发布训练曲线与定量结果。',
+        delivery_kicker:'DELIVERY MODEL',delivery_title:'每个项目都以可验收结果交付',delivery_copy:'不只交付一份能运行的 Notebook。项目会尽量整理为可安装、可配置、可重复运行的代码工程，并明确实验条件、评测指标和已知限制。具体交付范围以项目需求和双方确认的验收标准为准。',
+        d1:'模块化 Python 源码、测试、命令行运行入口',d2:'环境依赖、数据版本、超参数和随机种子',d3:'CSV / JSON 指标、训练曲线、失败案例与可视化',d4:'问题定义、方法、实验设置、结果和局限性',
+        workflow_kicker:'WORKFLOW',workflow_title:'从问题到可复现交付',w1_title:'需求拆解',w1_desc:'明确输入、输出、数据、约束、基线与验收指标。',w2_title:'实现与验证',w2_desc:'先完成最小可运行链路，再实现算法和自动化测试。',w3_title:'实验与分析',w3_desc:'固定配置开展对照实验，记录失败案例与统计波动。',w4_title:'交付与复现',w4_desc:'提交代码、配置、报告和复现命令，说明局限与后续工作。',
+        about_kicker:'ABOUT',about_title:'研究问题，也重视工程证据',about_text:'我有机器人自主导航与系统工程背景，近阶段将研究重心扩展到 Python 深度学习、强化学习与机器人学习。相比只展示模型 Demo，我更关注实验是否有明确基线、数据划分是否合理、指标是否可解释，以及代码能否在另一套环境中复现。当前合作重点是纯软件算法、仿真和研究代码，不承接需要真机硬件联调的工作。',
+        about_focus:'研究重点',about_stack:'主要工具',about_mode:'合作方式',about_mode_v:'远程 · 兼职 · 项目制',about_language:'语言',about_language_v:'中文 / English',
+        contact_kicker:'LET\'S COLLABORATE',contact_title:'有明确的算法或实验任务？',contact_desc:'欢迎通过 GitHub 联系，附上需求背景、数据或环境说明，以及预期交付结果。',contact_btn:'通过 GitHub 联系',back_top:'返回顶部 ↑'
+      },
+      en: {
+        nav_cap:'Capabilities',nav_projects:'Projects',nav_delivery:'Deliverables',nav_about:'About',nav_contact:'Contact',
+        eyebrow:'REMOTE · PART-TIME · PROJECT-BASED',hero_line1:'Turn research ideas',hero_line2:'into reproducible experiments.',
+        hero_lead:'Python, PyTorch, deep learning and reinforcement learning engineering. I build algorithm implementations, simulation environments, model-training workflows and quantitative evaluations—with runnable code, clear reports and reproducible results.',
+        cta_projects:'Explore projects',cta_github:'GitHub profile',hero_note:'Available for remote part-time work, short-term contracts and project-based research implementation.',
+        signal1:'Model implementation & training',signal2:'Policy learning & evaluation',signal3:'Simulation & experiment environments',signal4:'Reproducible code, configs & results',
+        cap_kicker:'CAPABILITIES',cap_title:'Algorithm engineering built for delivery',cap_desc:'Focused on software-only algorithms and simulation experiments—not hardware bring-up, drivers or on-site robot integration.',
+        cap1_title:'Python & Deep Learning',cap1_desc:'Data processing, PyTorch implementation, training optimization, transfer learning, model evaluation and experiment visualization.',
+        cap2_title:'Reinforcement Learning',cap2_desc:'RL baselines, environment interfaces, reward design, policy training, multi-seed evaluation and ablation studies.',
+        cap3_title:'Robotics Learning',cap3_desc:'Imitation learning, simulation policies, teacher–student learning, policy distillation and robotics-learning prototypes.',
+        projects_kicker:'SELECTED WORK',projects_title:'Projects & research prototypes',projects_desc:'Projects are presented with inspectable code, run instructions and explicit implementation boundaries. Completed work is separated from planned work.',
+        status_archive:'Archived snapshot',status_active:'Public prototype',status_planned:'Planned',repo_link:'Open repository ↗',github_profile:'Project index ↗',
+        p1_desc:'An interruptible interactive-navigation learning prototype: behavior cloning from teacher demonstrations, followed by DAgger-style aggregation of teacher labels on policy-visited states.',
+        p1_b1:'Training and evaluation are separated; evaluation does not call the planner',p1_b2:'Metrics cover correction response, success, SPL and collisions',p1_b3:'Separating raw policy, teacher and executed actions remains a documented improvement item',
+        p2_desc:'A simulation-first learning and evaluation prototype for pick-and-place and surface-wiping tasks, exploring bounded residual policies on top of nominal trajectories.',
+        p2_b1:'PickPlace / Wipe simulation tasks and scripted-expert baselines',p2_b2:'ActionShield is separated from policy output and safety interventions are tracked',p2_b3:'Includes a supervised residual MLP; no claim of completed real-world Sim2Real',
+        p3_desc:'Whole-body learning infrastructure for quadruped locomotion and arm-assisted carrying, with checkpoint transfer, teacher–student distillation and disturbance-modeling components.',
+        p3_b1:'19-dimensional action interface and privileged-teacher / deployable-student structure',p3_b2:'Simulation-preparation modules for noise, latency and actuator lag',p3_b3:'Not connected to Isaac Lab training yet; no verified policy-performance claims',
+        p4_desc:'A planned general-purpose deep-learning case study using Oxford-IIIT Pet segmentation to demonstrate data processing, model training, transfer learning and independent evaluation.',
+        p4_b1:'U-Net versus pretrained encoder comparison',p4_b2:'mIoU, Dice, per-class IoU and visualizations',p4_b3:'Planned; no completed experimental results yet',
+        roadmap_title:'Next research directions',roadmap_desc:'Real PPO / SAC benchmarks, multi-seed statistics, and Model-Based RL + MPC. Curves and quantitative results will be published after experiments are completed.',
+        delivery_kicker:'DELIVERY MODEL',delivery_title:'Every project is delivered with verifiable outputs',delivery_copy:'Not just a runnable notebook. Projects are organized as installable, configurable and repeatable codebases, with explicit experiment conditions, evaluation metrics and known limitations. Final scope follows the agreed requirements and acceptance criteria.',
+        d1:'Modular Python source, tests and command-line entry points',d2:'Dependencies, data versions, hyperparameters and seeds',d3:'CSV / JSON metrics, curves, failure cases and visualizations',d4:'Problem, method, setup, results and limitations',
+        workflow_kicker:'WORKFLOW',workflow_title:'From problem definition to reproducible delivery',w1_title:'Scope the task',w1_desc:'Define inputs, outputs, data, constraints, baselines and acceptance metrics.',w2_title:'Implement & verify',w2_desc:'Build a minimum runnable path, then implement algorithms and automated tests.',w3_title:'Experiment & analyze',w3_desc:'Run controlled comparisons and record failures and statistical variation.',w4_title:'Deliver & reproduce',w4_desc:'Hand over code, configs, reports and reproduction commands, including limitations.',
+        about_kicker:'ABOUT',about_title:'Research questions, backed by engineering evidence',about_text:'My background is in autonomous robot navigation and systems engineering. My current research focus extends to Python deep learning, reinforcement learning and robotics learning. Beyond model demos, I care about explicit baselines, sound data splits, interpretable metrics and reproducibility across environments. I focus on software algorithms, simulation and research code—not real-robot hardware integration.',
+        about_focus:'Research focus',about_stack:'Core tools',about_mode:'Engagement',about_mode_v:'Remote · Part-time · Contract',about_language:'Languages',about_language_v:'Chinese / English',
+        contact_kicker:'LET\'S COLLABORATE',contact_title:'Have a well-defined algorithm or experiment task?',contact_desc:'Reach out through GitHub with the problem context, data or environment details, and expected deliverables.',contact_btn:'Contact via GitHub',back_top:'Back to top ↑'
+      }
+    };
+    let currentLang = 'zh';
+    const langToggle = document.getElementById('langToggle');
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
+      langToggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
+    }
+    langToggle.addEventListener('click', () => setLanguage(currentLang === 'zh' ? 'en' : 'zh'));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
